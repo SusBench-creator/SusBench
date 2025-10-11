@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Dark Pattern Injection",
+  "version": "1.0",
+  "description": "This browser extension detects and injects dark patterns using LLM. For research purpose only.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dark Pattern Injection"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "utils/html-extraction.js",
+        "utils/website-templates.js",
+        "injection-mapping.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*",
+        "websocket-ports.json"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

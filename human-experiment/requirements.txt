@@ -1,0 +1,4 @@
+websockets>=15.0.0
+playwright
+python-dotenv
+streamlit>=1.28.0

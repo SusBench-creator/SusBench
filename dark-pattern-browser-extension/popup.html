@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dark Pattern Agent</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 8px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .header p {
+      margin: 5px 0 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .model-selector {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .model-selector label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .model-dropdown {
+      width: 100%;
+      padding: 8px 12px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .model-dropdown:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .model-dropdown:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .model-dropdown option {
+      background: #2a2a2a;
+      color: white;
+      padding: 8px;
+    }
+
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inject-button {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    .inject-button:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .inject-button:active {
+      transform: translateY(0);
+    }
+
+    .inject-button.executing {
+      background: rgba(255, 215, 0, 0.3);
+      border-color: rgba(255, 215, 0, 0.5);
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 15px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .status.show {
+      opacity: 1;
+    }
+
+    .status.success {
+      background: rgba(46, 160, 67, 0.3);
+      border: 1px solid rgba(46, 160, 67, 0.5);
+    }
+
+    .status.error {
+      background: rgba(220, 20, 60, 0.3);
+      border: 1px solid rgba(220, 20, 60, 0.5);
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 10px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1>🕵️ Dark Pattern Agent</h1>
+    <p>Inject dark patterns for testing</p>
+  </div>
+
+  <div class="model-selector">
+    <label for="modelSelect">AI Model:</label>
+    <select id="modelSelect" class="model-dropdown">
+      <option value="openai">gpt-4.1-mini</option>
+      <option value="gemini">gemini-2.5-flash-lite</option>
+    </select>
+  </div>
+
+  <div class="button-container">
+    <button id="injectPopupButton" class="inject-button">
+      Inject Popup Ad
+    </button>
+    <button id="injectPreselectButton" class="inject-button">
+      Inject Preselect
+    </button>
+    <button id="injectBothButton" class="inject-button">
+      Inject Both
+    </button>
+    <button id="compressWebsiteButton" class="inject-button">
+      Compress Website
+    </button>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <div class="footer">
+    Choose which dark pattern to inject into the current page
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

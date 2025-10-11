@@ -1,0 +1,4 @@
+websockets>=15.0.0
+browser-use==0.5.11
+playwright
+python-dotenv

@@ -1,0 +1,5 @@
+anthropic
+python-dotenv
+playwright
+Pillow<11,>=10.1.0
+websockets>=15.0.0
